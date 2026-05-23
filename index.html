@@ -1,0 +1,599 @@
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#F4F2EE;
+  --surface:#FFFFFF;
+  --surface2:#F0EDE8;
+  --surface3:#E8E4DC;
+  --border:#E0DBD2;
+  --border2:#C8C2B6;
+  --text1:#1C1917;
+  --text2:#57534E;
+  --text3:#A8A29E;
+  --accent:#C2410C;
+  --accent-soft:#FEF3EE;
+
+  /* カテゴリカラー */
+  --支出:#0E7461;  --支出-bg:#EDFAF6;  --支出-mid:#A7F3D0;
+  --労務:#1D4ED8;  --労務-bg:#EFF6FF;  --労務-mid:#BFDBFE;
+  --運営:#B45309;  --運営-bg:#FFFBEB;  --運営-mid:#FDE68A;
+  --財務:#7C3AED;  --財務-bg:#F5F3FF;  --財務-mid:#DDD6FE;
+  --イレ:#9F3A10;  --イレ-bg:#FFF7F2;  --イレ-mid:#FDBA74;
+}
+
+body{
+  font-family:'Noto Sans JP',sans-serif;
+  background:var(--bg);
+  color:var(--text1);
+  font-size:13px;
+  line-height:1.5;
+}
+
+/* ─── wrapper ─── */
+.wrap{max-width:860px;margin:0 auto;padding:20px 28px 60px}
+
+/* ─── header ─── */
+.hd{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:12px;margin-bottom:20px;flex-wrap:wrap;
+}
+.hd-title{font-size:18px;font-weight:700;color:var(--text1);display:flex;align-items:center;gap:8px;letter-spacing:-.02em}
+.hd-title i{color:var(--accent);font-size:20px}
+.hd-sub{font-size:11.5px;color:var(--text3);margin-top:3px}
+
+/* view toggle */
+.vt{display:flex;gap:4px}
+.vt-btn{
+  font-size:12px;padding:6px 14px;border-radius:8px;
+  border:1.5px solid var(--border2);background:var(--surface);
+  color:var(--text2);cursor:pointer;font-weight:500;
+  transition:all .15s;display:flex;align-items:center;gap:5px;
+  font-family:inherit;
+}
+.vt-btn:hover{background:var(--surface2)}
+.vt-btn.on{background:var(--text1);color:#fff;border-color:var(--text1)}
+
+/* ─── sheet tabs ─── */
+.st{display:flex;gap:2px;margin-bottom:16px;border-bottom:2px solid var(--border)}
+.st-btn{
+  font-size:12.5px;padding:7px 18px;border:none;background:none;
+  color:var(--text3);cursor:pointer;font-weight:500;
+  border-bottom:2px solid transparent;margin-bottom:-2px;
+  transition:all .15s;font-family:inherit;
+}
+.st-btn:hover{color:var(--text2)}
+.st-btn.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:700}
+
+/* ─── cat filter pills ─── */
+.cf{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.cf-btn{
+  font-size:11.5px;padding:5px 14px;border-radius:20px;
+  border:1.5px solid var(--border);background:var(--surface);
+  color:var(--text2);cursor:pointer;font-weight:400;
+  display:flex;align-items:center;gap:5px;font-family:inherit;transition:all .15s;
+}
+.cf-btn:hover{background:var(--surface2)}
+.cf-btn.on{background:var(--text1);color:#fff;border-color:var(--text1);font-weight:500}
+/* colored active state per cat */
+.cf-btn.on.支出{background:var(--支出);border-color:var(--支出)}
+.cf-btn.on.労務{background:var(--労務);border-color:var(--労務)}
+.cf-btn.on.運営{background:var(--運営);border-color:var(--運営)}
+.cf-btn.on.財務{background:var(--財務);border-color:var(--財務)}
+.cf-btn.on.イレ{background:var(--イレ);border-color:var(--イレ)}
+
+
+.sec-hd{
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:10px;
+  padding:8px 12px;
+  border-radius:8px;
+  font-size:12px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.07em;
+}
+.sec-hd i{font-size:15px}
+.sec-hd .cnt{
+  margin-left:auto;font-size:10.5px;font-weight:500;
+  padding:2px 9px;border-radius:12px;text-transform:none;letter-spacing:0;
+}
+
+/* category section header tints */
+.sh-支出{background:var(--支出-bg);color:var(--支出)} .sh-支出 .cnt{background:rgba(14,116,97,.12);color:var(--支出)}
+.sh-労務{background:var(--労務-bg);color:var(--労務)} .sh-労務 .cnt{background:rgba(29,78,216,.12);color:var(--労務)}
+.sh-運営{background:var(--運営-bg);color:var(--運営)} .sh-運営 .cnt{background:rgba(180,83,9,.12);color:var(--運営)}
+.sh-財務{background:var(--財務-bg);color:var(--財務)} .sh-財務 .cnt{background:rgba(124,58,237,.12);color:var(--財務)}
+.sh-イレ{background:var(--イレ-bg);color:var(--イレ)} .sh-イレ .cnt{background:rgba(159,58,16,.12);color:var(--イレ)}
+
+
+
+/* ─── task card ─── */
+.tc{
+  background:var(--surface);
+  border:1.5px solid var(--border);
+  border-radius:10px;
+  padding:11px 12px 10px 14px;
+  position:relative;
+  transition:border-color .15s,box-shadow .15s,transform .1s;
+  cursor:default;
+}
+.tc:hover{border-color:var(--border2);box-shadow:0 4px 14px rgba(0,0,0,.07);transform:translateY(-1px)}
+/* left accent bar */
+.tc::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:3.5px;border-radius:0 2px 2px 0}
+.tc.支出::before{background:var(--支出)}
+.tc.労務::before{background:var(--労務)}
+.tc.運営::before{background:var(--運営)}
+.tc.財務::before{background:var(--財務)}
+.tc.イレ::before{background:var(--イレ)}
+
+/* top row: name + day badge */
+.tc-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.tc-name{font-size:12.5px;font-weight:600;color:var(--text1);line-height:1.4;flex:1}
+.tc-day{
+  flex-shrink:0;font-size:10.5px;font-weight:700;
+  padding:2px 7px;border-radius:20px;white-space:nowrap;
+  margin-top:1px;
+}
+.tc.支出 .tc-day{background:var(--支出-bg);color:var(--支出)}
+.tc.労務 .tc-day{background:var(--労務-bg);color:var(--労務)}
+.tc.運営 .tc-day{background:var(--運営-bg);color:var(--運営)}
+.tc.財務 .tc-day{background:var(--財務-bg);color:var(--財務)}
+.tc.イレ .tc-day{background:var(--イレ-bg);color:var(--イレ)}
+
+/* manual row */
+.manual-row{display:flex;align-items:center;gap:6px;margin-top:8px}
+
+/* notion link → 【マニュアル】 badge style */
+.lnk-manual{
+  display:inline-flex;align-items:center;gap:4px;
+  font-size:11px;font-weight:600;
+  padding:3px 9px;border-radius:6px;
+  text-decoration:none;transition:opacity .15s;
+  border:1.5px solid;
+}
+.tc.支出 .lnk-manual{background:var(--支出-bg);color:var(--支出);border-color:var(--支出-mid)}
+.tc.労務 .lnk-manual{background:var(--労務-bg);color:var(--労務);border-color:var(--労務-mid)}
+.tc.運営 .lnk-manual{background:var(--運営-bg);color:var(--運営);border-color:var(--運営-mid)}
+.tc.財務 .lnk-manual{background:var(--財務-bg);color:var(--財務);border-color:var(--財務-mid)}
+.tc.イレ .lnk-manual{background:var(--イレ-bg);color:var(--イレ);border-color:var(--イレ-mid)}
+.lnk-manual:hover{opacity:.75}
+
+/* other link → short URL style */
+.lnk-url{
+  font-size:11px;color:#2563EB;text-decoration:none;
+  display:inline-flex;align-items:center;gap:3px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:160px;
+}
+.lnk-url:hover{text-decoration:underline}
+
+/* memo toggle button */
+.tog{
+  margin-left:auto;flex-shrink:0;
+  width:22px;height:22px;border-radius:5px;
+  border:1.5px solid var(--border);background:var(--surface2);
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+  transition:all .15s;color:var(--text3);font-size:10px;font-family:inherit;
+  line-height:1;
+}
+.tog:hover{background:var(--surface3)}
+.tog.on{background:var(--text1);color:#fff;border-color:var(--text1)}
+.tog .arr{display:inline-block;transition:transform .2s}
+.tog.on .arr{transform:rotate(180deg)}
+
+/* memo body */
+.memo-body{overflow:hidden;max-height:0;transition:max-height .25s ease,opacity .2s;opacity:0}
+.memo-body.on{max-height:500px;opacity:1}
+.memo-inner{
+  margin-top:7px;font-size:11.5px;color:var(--text2);
+  line-height:1.7;white-space:pre-line;
+  background:var(--surface2);border-radius:7px;
+  padding:8px 10px;border-left:3px solid var(--border2);
+}
+
+/* no result */
+.nores{font-size:13px;color:var(--text3);padding:3rem 0;text-align:center}
+
+/* ─── list/cal visibility ─── */
+#lv.hide{display:none}
+#cv{display:none}
+#cv.on{display:block}
+
+/* ─── CALENDAR ─── */
+.cal-dows{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px}
+.cal-dow{font-size:10.5px;font-weight:700;color:var(--text3);text-align:center;padding:5px 0;letter-spacing:.05em}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-cell{
+  background:var(--surface);border:1.5px solid var(--border);
+  border-radius:8px;min-height:86px;padding:6px 5px 5px;
+  font-size:10px;
+}
+.cal-cell.emp{background:transparent;border-color:transparent}
+.cal-dn{font-size:11.5px;font-weight:700;color:var(--text3);margin-bottom:4px;display:block}
+.cal-chip{
+  display:flex;align-items:flex-start;gap:3px;
+  font-size:9.5px;font-weight:500;color:#fff;
+  padding:2px 5px 2px 4px;border-radius:4px;margin-bottom:2px;
+  line-height:1.35;cursor:pointer;transition:opacity .1s;
+}
+.cal-chip:hover{opacity:.8}
+.chip-支出{background:var(--支出)} .chip-労務{background:var(--労務)}
+.chip-運営{background:var(--運営)} .chip-財務{background:var(--財務)}
+.chip-イレ{background:var(--イレ)}
+.chip-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.5);flex-shrink:0;margin-top:3px}
+.cal-more{font-size:9px;color:var(--text3);cursor:pointer;padding:1px 3px}
+.cal-more:hover{color:var(--text2)}
+
+/* irregular */
+.irr-box{
+  background:var(--イレ-bg);border:1.5px solid var(--イレ-mid);
+  border-radius:10px;padding:12px 16px;margin-top:14px;
+}
+.irr-title{font-size:11px;font-weight:700;color:var(--イレ);margin-bottom:8px;display:flex;align-items:center;gap:5px;text-transform:uppercase;letter-spacing:.06em}
+.irr-list{display:flex;flex-wrap:wrap;gap:6px}
+.irr-chip{
+  font-size:11.5px;padding:4px 12px;border-radius:20px;
+  background:#fff;border:1.5px solid var(--イレ-mid);color:var(--イレ);
+  cursor:pointer;transition:background .12s;font-weight:500;
+}
+.irr-chip:hover{background:var(--イレ-bg)}
+
+/* ─── MODAL ─── */
+.ov{
+  display:none;position:fixed;inset:0;
+  background:rgba(28,25,23,.45);z-index:8000;
+  align-items:center;justify-content:center;
+  backdrop-filter:blur(3px);
+}
+.ov.on{display:flex}
+.mb{
+  background:var(--surface);border-radius:14px;
+  padding:22px 24px;max-width:400px;width:92%;
+  box-shadow:0 20px 60px rgba(0,0,0,.22);
+  animation:mIn .18s ease;
+  max-height:85vh;overflow-y:auto;
+}
+@keyframes mIn{from{transform:scale(.93) translateY(8px);opacity:0}to{transform:scale(1);opacity:1}}
+.mb-close{
+  float:right;margin:-4px -6px 0 0;
+  background:var(--surface2);border:none;border-radius:7px;
+  width:30px;height:30px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;color:var(--text2);font-family:inherit;
+}
+.mb-close:hover{background:var(--surface3)}
+.mb-cat{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:5px}
+.mb-name{font-size:17px;font-weight:700;color:var(--text1);line-height:1.3;margin-bottom:4px}
+.mb-day{font-size:12px;color:var(--text3);margin-bottom:14px}
+.mb-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:6px}
+.mb-memo{
+  font-size:12.5px;color:var(--text2);line-height:1.75;
+  white-space:pre-line;background:var(--surface2);
+  border-radius:8px;padding:10px 12px;
+  border-left:3px solid var(--border2);
+}
+.mb-link{
+  display:inline-flex;align-items:center;gap:6px;margin-top:14px;
+  font-size:12.5px;font-weight:600;color:#fff;
+  background:#1D4ED8;border-radius:8px;
+  padding:8px 16px;text-decoration:none;transition:opacity .15s;
+}
+.mb-link:hover{opacity:.88}
+.mb-div{border:none;border-top:1px solid var(--border);margin:12px 0}
+.mb-list-item{
+  padding:8px 0;border-bottom:1px solid var(--border);
+  cursor:pointer;
+}
+.mb-list-item:last-child{border-bottom:none}
+.mb-list-item:hover .mb-li-name{color:var(--accent)}
+.mb-li-name{font-size:13px;font-weight:600;color:var(--text1);transition:color .12s}
+.mb-li-sub{font-size:11px;color:var(--text3);margin-top:2px}
+
+/* ─── category accordion ─── */
+.sec{margin-bottom:12px}
+.sec-hd{cursor:pointer;user-select:none;margin-bottom:0 !important;}
+.sec-hd:hover{filter:brightness(.96)}
+.sec-hd .chev{margin-left:4px;font-size:13px;display:inline-block;transition:transform .22s;flex-shrink:0}
+.sec-hd.open .chev{transform:rotate(180deg)}
+.sec-body{overflow:hidden;max-height:0;transition:max-height .3s ease,opacity .22s;opacity:0}
+.sec-body.open{max-height:5000px;opacity:1}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;padding:10px 0 4px}
+
+</style>
+
+<!-- Modal overlay -->
+<div class="ov" id="ov" onclick="ovClick(event)">
+  <div class="mb" id="mb">
+    <button class="mb-close" onclick="closeM()">✕</button>
+    <div id="mCat" class="mb-cat"></div>
+    <div id="mName" class="mb-name"></div>
+    <div id="mDay" class="mb-day"></div>
+    <div id="mBody"></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <!-- header -->
+  <div class="hd">
+    <div>
+      <div class="hd-title"><i class="ti ti-calendar-check"></i>月次業務ポータル</div>
+      <div class="hd-sub">毎月の定例業務一覧。タスクごとのマニュアルと実施日が確認できます。</div>
+    </div>
+    <div class="vt">
+      <button class="vt-btn on" id="bL" onclick="switchView('list')"><i class="ti ti-layout-list" style="font-size:13px"></i> リスト</button>
+      <button class="vt-btn"    id="bC" onclick="switchView('cal')"><i class="ti ti-calendar" style="font-size:13px"></i> カレンダー</button>
+    </div>
+  </div>
+
+  <!-- sheet tabs -->
+  <div class="st" id="sheetTabs"></div>
+
+  <!-- list view -->
+  <div id="lv">
+    <div class="cf" id="catFilter"></div>
+    <div id="taskContainer"></div>
+  </div>
+
+  <!-- calendar view -->
+  <div id="cv" class="on" style="display:none">
+    <div id="calContainer"></div>
+  </div>
+</div>
+
+<script>
+const NOTION = 'held-mimosa-64c.notion.site';
+
+const data = {
+  "まんてん個別": [
+    {cat:"支出入力",name:"Ameba塾探し",day:"5日",link:"https://held-mimosa-64c.notion.site/Ameba-2fe4bf837e278082b612e9ccffb267b8?source=copy_link",text:""},
+    {cat:"支出入力",name:"DeltaX（塾選）",day:"5日",link:"https://held-mimosa-64c.notion.site/DeltaX-2a74bf837e2780e0a298f634a037a494?pvs=74",text:""},
+    {cat:"支出入力",name:"POPER（Comiru）",day:"5日",link:"https://held-mimosa-64c.notion.site/POPER-Comiru-2a24bf837e2780dea1ecee34afef2384?pvs=74",text:""},
+    {cat:"支出入力",name:"SPRIX",day:"5日",link:"https://held-mimosa-64c.notion.site/SPRIX-2a24bf837e278068a06cdbb1f1d6ae4f?pvs=74",text:""},
+    {cat:"支出入力",name:"広告宣伝費集計(SED広告)",day:"6日",link:"",text:"CPC管理システムの情報をそのまま支出マスタに入れていく。正社員募集は求人費として本部につける。"},
+    {cat:"支出入力",name:"ポストマン神戸",day:"7日",link:"https://gemini.google.com/gem/f861534d74cc",text:"PDFを上記チャットに渡して実行、スプレッドシートが作成されるので、【マスタ】支出に入力\n※先月に依頼した場合のみ請求書が届くので届き次第入力していく。月によっては不要。15日振込"},
+    {cat:"支出入力",name:"塾講師ステーション",day:"8日",link:"https://held-mimosa-64c.notion.site/2bc4bf837e278077903afd6dbcba12a3?pvs=74",text:""},
+    {cat:"支出入力",name:"G-pathバイト",day:"8日",link:"https://www.gaku-baito.com/manage/applylist/",text:"前月分の採用者（教室）を確認し、【マスタ】支出に入力(採用1件につき44000)\n※採用日時が前月分のもの"},
+    {cat:"支出入力",name:"Monoxer",day:"8日",link:"https://held-mimosa-64c.notion.site/Monoxer-2a34bf837e2780a3bafcc78f6ad33812?pvs=74",text:""},
+    {cat:"支出入力",name:"タイミー",day:"9日",link:"https://app-new.taimee.co.jp/companies/226066/statements",text:"前月分の請求書をダウンロード　⇒　利用明細（店舗別）⇒【マスタ】支出に各教室ごとに入力"},
+    {cat:"支出入力",name:"イトクロ（塾ナビ）",day:"9日",link:"https://held-mimosa-64c.notion.site/33d4bf837e278045b12af993ca50b04e?source=copy_link",text:""},
+    {cat:"支出入力",name:"社員給与（前月分）",day:"10日",link:"https://2f0arh5d0ae0.cybozu.com/k/249/?view=8224023",text:"kintoneの管理会計のために、前月分給与が確定したら入力します\n\n※総支給額で入力してください\n\n例）3月中旬に2月分給与確定させるので、集計表の2月分に社員給与入力"},
+    {cat:"支出入力",name:"クレカ明細(アメックス)",day:"13日",link:"https://held-mimosa-64c.notion.site/3444bf837e2780c9aa9cc6be571fca78?source=copy_link",text:""},
+    {cat:"支出入力",name:"インターネット料金",day:"13日",link:"https://held-mimosa-64c.notion.site/3414bf837e27801e8868dc02b5425c78?source=copy_link",text:""},
+    {cat:"支出入力",name:"オープンアカウント",day:"20日",link:"https://held-mimosa-64c.notion.site/3284bf837e27804ab7b9ebd3ae0f9248?source=copy_link",text:""},
+    {cat:"支出入力",name:"クオカード",day:"24日",link:"https://2f0arh5d0ae0.cybozu.com/k/39/?view=8222826",text:"クオカード購入申請一覧\n\n\n「本部にて購入（月末）」のステータスのものを、まとめて注文します\n\nhttps://www.quocard.jp/store/?_ga=2.238624969.894884709.1642666963-1820324626.1642666963\n\n10か所まで分けて発送できますが、全然足りないので\n本部に一括発送して、社員会議時に配布します\n\n※分けて購入すれば、各教室に届くようにも出来ますが、手間と送料がかかるので、あまりオススメしません\n\n※基本的に月末到着で指定"},
+    {cat:"支出入力",name:"きりん税理士事務所",day:"28日",link:"",text:"前月の明細をコピーして、当月分の明細作成\n\n例）\n3月31日の作業では、2/28の明細をコピーして、3/31の明細を作成する\n\n金額は基本的に変わらないが、社員が増えて税理士さんの作業量が増えると増額になることがある"},
+    {cat:"労務",name:"有給管理（日数の更新）",day:"1日",link:"",text:"休暇計上で上がってきた有給のみHRシステムに計上していく。"},
+    {cat:"労務",name:"税理士フォルダの更新",day:"1日",link:"https://shokochukin.my.site.com/portal/s/",text:"Dropboxの、00_本部\\07_経理\\税理士さん関連　の該当年月フォルダへアップロードする\n\n税理士さんには上記フォルダを共有しており、月次決算作成の際にご覧になられます\n\n◆前月分の入出金明細\n　・神戸信金\n　・みなと銀行（神戸駅前）\n　・みなと銀行（明石）※WEB明細が無いので、通帳の前月分写真\n　・商工中金※\n\n◆前月分の振込明細\n　・神戸信金　※前月分の振込明細データをすべて"},
+    {cat:"労務",name:"社員月次台帳作成",day:"10日",link:"https://xs047468.xsrv.jp/hrsystem/",text:"給与管理システムで作成\n\n\n月次台帳メニュー\n\n育休中などで支給不要な場合は除外\n\n今月支給分（前月分の給与台帳）が作成できたら、「csvダウンロード」\n\n・まんてん個別：高岡さん\n・まんてん個別プラス：川口さん\n\n秦さんへの依頼は、高岡さんが実施する"},
+    {cat:"労務",name:"社員住民税の支払い",day:"5日",link:"",text:"eltaxにて支払い"},
+    {cat:"労務",name:"社員振込データ作成＆送信",day:"20日",link:"https://held-mimosa-64c.notion.site/3274bf837e2780bdace3d0a30b38b75b?source=copy_link",text:""},
+    {cat:"労務",name:"講師振込データ作成＆送信",day:"20日",link:"https://held-mimosa-64c.notion.site/3444bf837e2780149aafe360fa39a07d?source=copy_link",text:""},
+    {cat:"労務",name:"給与明細配布",day:"25日",link:"https://xs047468.xsrv.jp/payslip/",text:""},
+    {cat:"労務",name:"源泉徴収税の納付【e-tax】",day:"24日",link:"https://www.notion.so/34c4bf837e2780688a40ecb0b09e5232?source=copy_link",text:"給与明細が税理士さんからおくられてきたときに源泉徴収額は確定しているので、その際に税理士さんにいただくように依頼(お忘れの場合があるため)。\n※口座は神戸信金から振込"},
+    {cat:"運営",name:"ベリトランス ⇒ 【マスタ】売上",day:"3日",link:"https://www.notion.so/3594bf837e278009a491faf880190c56?source=copy_link",text:"①ベリトランス(ブックマークのサイト)→口座振替→振替結果ファイル\n\n②コミルアドミン(ブックマークのサイト)→請求書→振替結果csvアップロード、結果反映後フィルタで未納のみにする。\n\n③マスタ売上にて未納に反映後、そのほかは入金済みに変更"},
+    {cat:"運営",name:"Comiru請求書の予約送信",day:"12日",link:"",text:"未請求のものをコミルアドミンにて送信"},
+    {cat:"運営",name:"Comiru請求書データのアップロード（ベリトランス）",day:"12日",link:"https://2f0arh5d0ae0.cybozu.com/k/6/?view=8222803##page=0",text:"①②突き合わせ実施　⇒　修正があれば各教室に修正依頼\n※本タスクの翌日は修正日（バッファ）としています\n\n\n①【マスタ】売上（請求書確認用集計表）\n\n\n②ComiruAdmin\n　https://admin.comiru.jp/auth/login\n\n・銀行振込\n・口座振替（ベリトランス）\n\nComiruAdminで、教室ごとに（複数選択も可）、それぞれの請求方法の合計件数と合計金額を表示して、【マスタ】売上と差分☑します\n\n※ComiruAdminの検索フィルターでは、未請求に☑をすること\n※5週目請求がある月は、5週目請求が正しく行われているかご確認ください\n※講習費用がある場合は、面談進捗表の金額と合っていることを確認\n\n自エリアの確認・修正が完了したらコメントにて完了連絡ください！\n----MG確認----\n\n①コミルアドミン内請求書\n②フィルタかけて口座振替作成\n③ベリトランスにアップロード(アップロードの度に上書き)\n④コミルアドミンにて発送(予約送信)"},
+    {cat:"運営",name:"講師充足率確認",day:"21日",link:"https://held-mimosa-64c.notion.site/20-3294bf837e27803fbc11e4ae833eaa82?source=copy_link",text:""},
+    {cat:"運営",name:"インク発注",day:"24日",link:"https://held-mimosa-64c.notion.site/3444bf837e278061af9dff7e124c6988?source=copy_link",text:""},
+    {cat:"運営",name:"クオカード発注",day:"24日",link:"https://2f0arh5d0ae0.cybozu.com/k/39/?view=8222826",text:"クオカード購入申請一覧\n\n\n「本部にて購入（月末）」のステータスのものを、まとめて注文します\nhttps://www.quocard.jp/store/?_ga=2.238624969.894884709.1642666963-1820324626.1642666963\n※分けて購入すれば、各教室に届くようにも出来ますが、手間と送料がかかるのでNG\n※基本的に月末到着で指定し、会議時に配布"},
+    {cat:"運営",name:"パンフレット/封筒発注",day:"24日",link:"https://www.printpac.co.jp/reorder/",text:"増刷（改版）でのご注文\n\nデータ：https://www.printpac.co.jp/reorder/\n\n5月からプラスと無印は別\n※支出登録は不要、後日クレカと照合"},
+    {cat:"運営",name:"講師求人掲載",day:"27日",link:"https://ats.rct.airwork.net/advertising",text:"①Airwork ⇒ 有料かつ次月末まで\n\n有料広告の管理画面より、次月分のCPを新規作成\n※1カ月あたり40000円で出しましょう\n※状況に応じて増減してください\n\n②塾講師JAPAN ⇒ 必要な教室のみ急募\n1カ月間 6600円の追加費用を払う。請求先はスプリックス。急募開始日は決められない。急募を押した当日から一ヶ月\n\n③G-pathバイト ⇒ 必要なければ掲載休止にする\n※掲載情報が古いケースがあるため、コマ給の更新忘れず。"},
+    {cat:"運営",name:"定例タスク登録",day:"25日",link:"",text:"定例のもののみタスクに登録していく。\n各申請業務など、注意点は締め処理日\n\n①【定例】次月分請求書作成、【マスタ】売上にレコード追加\n\n①-2【MG定例】\n\n②【定例】次月分月謝の入金リマインド\n\n③【定例】タイムカード打刻確認\n\n④【定例】月末棚卸し\n\n⑤【定例】給与確認（社員の立替清算、講師出勤簿）"},
+    {cat:"運営",name:"辞令作成、kintone組織変更",day:"28日",link:"",text:"本部→人事→辞令"},
+    {cat:"財務",name:"未入金状況の確認",day:"12日",link:"",text:"請求書送付前に前月分の未納状況を確認しておく"},
+    {cat:"財務",name:"税理士さんとの打合せ(前段)",day:"15日",link:"",text:"支出の打合せを確認"},
+    {cat:"財務",name:"税理士さんとの打合せ(社長同席)",day:"20日",link:"",text:"決算書をもとに支出確認"},
+    {cat:"財務",name:"講師口座登録",day:"18日",link:"",text:"給与作成前に講師の口座を登録していく。"},
+    {cat:"財務",name:"家賃振込データ作成＆送信",day:"23日",link:"",text:"支出に各教室の次月分の家賃レコードも追加しておく。\n例:5月末→7月分(6末引き落とし＆振込分)"},
+    {cat:"財務",name:"月末払いの請求書のデータ作成",day:"23日",link:"",text:"すでに支払い済みの請求書や、店舗家賃の請求が混ざらないように注意すること"},
+    {cat:"イレギュラー",name:"賞与支払い届",day:"半年に一回",link:"",text:"本部→労務→102振込→該当年→賞与明細"},
+    {cat:"イレギュラー",name:"講師人事考課",day:"半年に一回",link:"https://2f0arh5d0ae0.cybozu.com/k/15/?view=8222468",text:"◆ルール（2026年4月時点）\n①各教室で講師の評価を行う\nDropbox\\EduLab\\90_全社共有\\97_講師（アルバイト）関連\\人事考課\n上記フォルダに評価期間のフォルダを作成\n\n②【マスタ】講師メンテナンス\n前回の点数が入ってると思うのでクリア\n※退職者には☑してもらうこと\n\n\n③教室長にタスク配信　期限：5/10くらい※講師4月分の給与作成までにやってもらう\n\n④昇給処理\n本部でやります\n対象者（半年以上在籍している講師の上位50%が昇給）＋30円\n\n⑤講師出勤簿で再ルックアップ\n昇給した講師の出勤簿で、講師再取得\n※最新のコマ給に上書きするため"},
+    {cat:"イレギュラー",name:"算定基礎届",day:"6月(毎年１回)",link:"",text:"毎年7月の定期見直し(4-6月の給与を集計)。日本年金機構から書類が届く。"},
+  ],
+  "プラス": [
+    {cat:"支出入力",name:"POPER（Comiru）",day:"5日",link:"https://held-mimosa-64c.notion.site/POPER-Comiru-2a24bf837e2780dea1ecee34afef2384?pvs=74",text:""},
+    {cat:"支出入力",name:"SPRIX",day:"5日",link:"https://held-mimosa-64c.notion.site/SPRIX-2a24bf837e278068a06cdbb1f1d6ae4f?pvs=74",text:""},
+    {cat:"支出入力",name:"社員給与（前月分）",day:"10日",link:"https://2f0arh5d0ae0.cybozu.com/k/249/?view=8224023",text:"kintoneの管理会計のために、前月分給与が確定したら入力します\n\n※総支給額で入力してください\n\n例）3月中旬に2月分給与確定させるので、集計表の2月分に社員給与入力"},
+    {cat:"支出入力",name:"インターネット料金",day:"13日",link:"",text:"USENにて確認し教室ごとに入力"},
+    {cat:"支出入力",name:"電気代",day:"20日",link:"",text:"はぴeみる電にて教室ごとに確認し入力"},
+    {cat:"労務",name:"社員月次台帳作成",day:"10日",link:"https://xs047468.xsrv.jp/hrsystem/",text:"給与管理システムで作成\n\n\n月次台帳メニュー\n育休中などで支給不要な場合は除外\n今月支給分（前月分の給与台帳）が作成できたら、総務に共有"},
+    {cat:"労務",name:"有給管理（日数の更新）",day:"1日",link:"",text:"休暇計上で上がってきた有給のみHRシステムに計上していく。"},
+    {cat:"運営",name:"インク発注",day:"24日",link:"https://held-mimosa-64c.notion.site/3444bf837e278061af9dff7e124c6988?source=copy_link",text:""},
+    {cat:"運営",name:"クオカード発注＆支出入力",day:"24日",link:"https://2f0arh5d0ae0.cybozu.com/k/39/?view=8222826",text:"クオカード購入申請一覧\n\n\n「本部にて購入（月末）」のステータスのものを、まとめて注文します\nhttps://www.quocard.jp/store/?_ga=2.238624969.894884709.1642666963-1820324626.1642666963\n※分けて購入すれば、各教室に届くようにも出来ますが、手間と送料がかかるのでNG\n※基本的に月末到着で指定し、会議時に配布"},
+    {cat:"運営",name:"パンフレット/封筒発注",day:"24日",link:"https://www.printpac.co.jp/reorder/",text:"増刷（改版）でのご注文\n\nデータ：https://www.printpac.co.jp/reorder/\n\n5月からプラスと無印は別\n※支出登録は不要、後日クレカと照合"},
+  ]
+};
+
+const catMap  = {"支出入力":"支出","労務":"労務","運営":"運営","財務":"財務","イレギュラー":"イレ"};
+const catIcon = {"支出入力":"ti-receipt","労務":"ti-users","運営":"ti-building","財務":"ti-coin","イレギュラー":"ti-alert-circle"};
+const catLabel= {"支出入力":"支出入力","労務":"労務","運営":"運営","財務":"財務","イレギュラー":"イレギュラー"};
+
+let sheet="まんてん個別", cat="すべて", view="list";
+let allT=[];
+
+function key(c){return catMap[c]||"イレ"}
+function dayN(d){const m=(d||'').match(/^(\d+)日/);return m?+m[1]:null}
+function isNotion(url){return url&&url.includes(NOTION)}
+
+/* link display */
+function linkHtml(t, forCard=true){
+  if(!t.link) return '';
+  if(isNotion(t.link)){
+    return `<a class="lnk-manual" href="${t.link}" target="_blank"><i class="ti ti-book" style="font-size:11px"></i>マニュアル</a>`;
+  } else {
+    const short = t.link.replace(/^https?:\/\//,'').replace(/\?.*/,'').slice(0,forCard?38:50);
+    return `<a class="lnk-url" href="${t.link}" target="_blank" title="${t.link}"><i class="ti ti-external-link" style="font-size:10px;flex-shrink:0"></i>${short}</a>`;
+  }
+}
+
+/* card manual area */
+function manualHtml(t){
+  const hasL=!!t.link, hasM=!!t.text;
+  if(!hasL&&!hasM) return '';
+  const uid=Math.random().toString(36).slice(2);
+  const lp = linkHtml(t, true);
+  if(hasM){
+    return `<div class="manual-row">${lp}<button class="tog" id="tog-${uid}" onclick="toggleMemo('${uid}')" title="メモ"><span class="arr">▼</span></button></div>
+    <div class="memo-body" id="mb-${uid}"><div class="memo-inner">${t.text}</div></div>`;
+  }
+  return `<div class="manual-row">${lp}</div>`;
+}
+function toggleMemo(u){
+  const b=document.getElementById('mb-'+u), t=document.getElementById('tog-'+u);
+  const o=b.classList.toggle('on'); t.classList.toggle('on',o);
+}
+
+/* ── Sheet tabs ── */
+function renderSheets(){
+  document.getElementById('sheetTabs').innerHTML=Object.keys(data).map(s=>
+    `<button class="st-btn ${s===sheet?'on':''}" onclick="switchSheet('${s}')">${s}</button>`
+  ).join('');
+}
+
+/* ── Cat filter ── */
+function renderCats(){
+  const cats=["すべて",...new Set(data[sheet].map(t=>t.cat))];
+  document.getElementById('catFilter').innerHTML=cats.map(c=>{
+    const k=key(c);
+    const ic=catIcon[c]?`<i class="ti ${catIcon[c]}" style="font-size:12px"></i>`:'';
+    return `<button class="cf-btn ${c===cat?'on':''} ${c!=='すべて'?k:''}" onclick="switchCat('${c}')">${ic}${c}</button>`;
+  }).join('');
+}
+
+
+/* ── Category accordion state ── */
+const openCats = new Set();
+
+function toggleSec(k){
+  const hd=document.getElementById('sec-hd-'+k);
+  const bd=document.getElementById('sec-bd-'+k);
+  if(!hd||!bd) return;
+  if(openCats.has(k)){
+    openCats.delete(k);
+    hd.classList.remove('open');
+    bd.classList.remove('open');
+  } else {
+    openCats.add(k);
+    hd.classList.add('open');
+    bd.classList.add('open');
+  }
+}
+
+/* ── List render ── */
+function render(){
+  let tasks=data[sheet];
+  if(cat!=='すべて') tasks=tasks.filter(t=>t.cat===cat);
+  const grouped={};
+  tasks.forEach(t=>{if(!grouped[t.cat])grouped[t.cat]=[];grouped[t.cat].push(t)});
+
+  const el=document.getElementById('taskContainer');
+  if(!tasks.length){el.innerHTML='<p class="nores">該当するタスクが見つかりません</p>';return}
+
+  if(cat!=='すべて') openCats.add(key(cat));
+  if(openCats.size===0) Object.keys(grouped).forEach(c=>openCats.add(key(c)));
+
+  el.innerHTML=Object.entries(grouped).map(([c,items])=>{
+    const k=key(c), ic=catIcon[c]||'ti-circle';
+    const isOpen=openCats.has(k);
+    const cards=items.map(t=>`
+      <div class="tc ${k}">
+        <div class="tc-top">
+          <span class="tc-name">${t.name}</span>
+          <span class="tc-day">${t.day}</span>
+        </div>
+        ${manualHtml(t)?`<div style="margin-top:0">${manualHtml(t)}</div>`:''}
+      </div>`).join('');
+    return `<div class="sec">
+      <div class="sec-hd sh-${k} ${isOpen?'open':''}" id="sec-hd-${k}" onclick="toggleSec('${k}')">
+        <i class="ti ${ic}"></i>${c}
+        <span class="cnt">${items.length} 件</span>
+        <i class="ti ti-chevron-down chev"></i>
+      </div>
+      <div class="sec-body ${isOpen?'open':''}" id="sec-bd-${k}">
+        <div class="tg">${cards}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+
+/* ── Calendar ── */
+function renderCal(){
+  const tasks=data[sheet];
+  allT=tasks;
+  const byDay={};for(let d=1;d<=31;d++)byDay[d]=[];
+  tasks.forEach(t=>{const n=dayN(t.day);if(n)byDay[n].push(t)});
+  const irr=tasks.filter(t=>!dayN(t.day));
+  const MAX=3;
+
+  const dows=['月','火','水','木','金','土','日'];
+  const dowHtml=dows.map(d=>`<div class="cal-dow">${d}</div>`).join('');
+  const total=Math.ceil(31/7)*7;
+  let cells='';
+  for(let i=0;i<total;i++){
+    const d=i+1;
+    if(d>31){cells+=`<div class="cal-cell emp"></div>`;continue}
+    const its=byDay[d]||[];
+    const shown=its.slice(0,MAX), rest=its.length-MAX;
+    const chips=shown.map(t=>{
+      const idx=allT.indexOf(t);
+      return `<div class="cal-chip chip-${key(t.cat)}" onclick="openM(allT[${idx}])"><span class="chip-dot"></span>${t.name}</div>`;
+    }).join('');
+    const more=rest>0?`<div class="cal-more" onclick="showDay(${d})">+${rest} 件</div>`:'';
+    cells+=`<div class="cal-cell"><span class="cal-dn">${d}</span>${chips}${more}</div>`;
+  }
+  const irrHtml=irr.length?`<div class="irr-box">
+    <div class="irr-title"><i class="ti ti-alert-circle"></i>イレギュラー・不定期</div>
+    <div class="irr-list">${irr.map(t=>`<span class="irr-chip" onclick="openM(allT[${allT.indexOf(t)}])">${t.name}（${t.day}）</span>`).join('')}</div>
+  </div>`:'';
+
+  document.getElementById('calContainer').innerHTML=`<div class="cal-dows">${dowHtml}</div><div class="cal-grid">${cells}</div>${irrHtml}`;
+}
+
+/* ── Modal ── */
+function openM(t){
+  document.getElementById('mCat').textContent=t.cat;
+  document.getElementById('mName').textContent=t.name;
+  document.getElementById('mDay').textContent='実施日：'+t.day;
+  let body='';
+  if(t.text) body+=`<div class="mb-label">メモ</div><div class="mb-memo">${t.text}</div>`;
+  if(t.link) body+=`<a class="mb-link" href="${t.link}" target="_blank"><i class="ti ti-external-link" style="font-size:13px"></i> ${isNotion(t.link)?'マニュアルを開く':'リンクを開く'}</a>`;
+  document.getElementById('mBody').innerHTML=body;
+  document.getElementById('ov').classList.add('on');
+}
+function showDay(d){
+  const items=allT.filter(t=>dayN(t.day)===d);
+  if(!items.length)return;
+  document.getElementById('mCat').textContent=d+'日のタスク一覧';
+  document.getElementById('mName').textContent='';
+  document.getElementById('mDay').textContent='';
+  document.getElementById('mBody').innerHTML=items.map(t=>`
+    <div class="mb-list-item" onclick="openM(allT[${allT.indexOf(t)}])">
+      <div class="mb-li-name">${t.name}</div>
+      <div class="mb-li-sub">${t.cat}${t.link?' · マニュアルあり':''}</div>
+    </div>`).join('');
+  document.getElementById('ov').classList.add('on');
+}
+function closeM(){document.getElementById('ov').classList.remove('on')}
+function ovClick(e){if(e.target===document.getElementById('ov'))closeM()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+
+/* ── Switch ── */
+function switchView(v){
+  view=v;
+  document.getElementById('lv').classList.toggle('hide',v!=='list');
+  const cv=document.getElementById('cv');
+  cv.style.display=v==='cal'?'block':'none';
+  document.getElementById('bL').classList.toggle('on',v==='list');
+  document.getElementById('bC').classList.toggle('on',v==='cal');
+  if(v==='cal'){allT=data[sheet];renderCal()}
+}
+function switchSheet(s){sheet=s;cat='すべて';openCats.clear();renderSheets();renderCats();render();if(view==='cal'){allT=data[sheet];renderCal()}}
+function switchCat(c){cat=c;renderCats();render()}
+
+allT=data[sheet];
+renderSheets();renderCats();render();
+</script>
